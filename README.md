@@ -1,2 +1,2 @@
-# python-pkg-template
-A template for python packages.
+# Monthly report
+A package to analyse data and generate a monthly report.
