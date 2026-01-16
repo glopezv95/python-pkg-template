@@ -4,8 +4,6 @@ from pathlib import Path
 from pather.pather import get_home_path, get_child_path, get_parent_path
 
 PROV_URL = 'https://raw.githubusercontent.com/glopezv95/ine-adminunits/refs/heads/main/output/json/data_prov.json'
-# prov_response = requests.get(PROV_URL)
-# prov = prov_response.json()
 
 PATH_HOME = get_home_path()
 PATH_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -26,7 +24,7 @@ PATH_I1I2_HQ = get_child_path(PATH_I1I2, ['sede', 'electrónica'])
 PATH_I1_AG = get_child_path(PATH_I1, ['acuerdo'], ['z_'])
 PATH_I2_AG = get_child_path(PATH_I2, ['acuerdo'], ['z_'])
 
-PATH_CCAA = PATH_ROOT / 'output' / 'ccaa.txt'
+PATH_CCAA = PATH_ROOT / 'static' / 'ccaa.txt'
 
 DATE_SPLITTER_I1I2_IF = '_'
 DATE_FORMAT_I1I2_IF = '%Y-%m-%d'
