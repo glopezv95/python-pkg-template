@@ -24,7 +24,7 @@ class DfInfo:
     columns: list[Column]
     offset_col: int
 
-def get_ws_name(
+def _get_ws_name(
         file: FileItem,
         include: list[str],
         exclude: Optional[list[str]] = None
@@ -106,11 +106,11 @@ def _format_header_values(values: Sequence[Any]) -> list[str]:
         for val in values
     ]
 
-def filter_header(
+def _filter_header(
         file: FileItem,
         df: pl.DataFrame,
-        include: list[str],
         offset_col: int,
+        include: list[str],
         exclude: Optional[list[str]] = None,
         ) -> pl.DataFrame:
 
@@ -124,7 +124,7 @@ def filter_header(
         if header_idx is not None
         else df.columns
     )
-    header_row = deduplicate_values(
+    header_row = _deduplicate_values(
         _format_header_values(values=header_values)
     )
     df.columns = header_row
@@ -134,7 +134,7 @@ def filter_header(
         if header_idx is not None else df
     )
 
-def filter_cols(
+def _filter_cols(
         file: FileItem,
         df: pl.DataFrame,
         columns: list[Column]
@@ -162,7 +162,7 @@ def filter_cols(
 
     return df_filtered
 
-def deduplicate_values(values_src: Sequence[Any]) -> list[str]:
+def _deduplicate_values(values_src: Sequence[Any]) -> list[str]:
 
     counts: dict[str, int] = defaultdict(int)
     values_dst: list[str] = []
@@ -185,19 +185,19 @@ def extract_df(
 
     df: pl.DataFrame = pl.read_excel(
         source=file.path,
-        sheet_name=get_ws_name(
+        sheet_name=_get_ws_name(
             file=file,
             include=include_ws_name
         )
     )
 
-    df = filter_header(
+    df = _filter_header(
         file=file,
         df=df,
         include=include_col,
         offset_col=offset_col,
     )
-    df = filter_cols(file=file, df=df, columns=columns)
+    df = _filter_cols(file=file, df=df, columns=columns)
 
     return (
         df
