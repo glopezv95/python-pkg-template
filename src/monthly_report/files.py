@@ -1,18 +1,9 @@
-from dataclasses import dataclass
 from pathlib import Path
 from datetime import datetime
-from os import stat_result
 from typing import Literal
 
+from .types import FileItem
 from . import settings
-
-@dataclass
-class FileItem:
-
-    path: Path
-    name: str
-    date: datetime
-    stat: stat_result
 
 class Files:
 
@@ -21,6 +12,7 @@ class Files:
             source: Literal[
                 'I1_AG', 'I2_AG',
                 'I1I2_HQ', 'I1I2_IF',
+                'I1_PS_P1', 'I1_PS_P3', 'I1_PS_P4', 'I2_PS_P6',
                 'I5_F', 'I5_E'
             ]
         ):
@@ -29,6 +21,7 @@ class Files:
         self.path_directory = self._get_path_dir()
         self.date_splitter = self._get_date_splitter()
         self.date_format = self._get_date_format()
+        self.data_type = self._get_data_type()
         self.items: list[FileItem] = self._get_items()
         self.last_item: FileItem = self.items[-1]
 
@@ -58,6 +51,9 @@ class Files:
             raise KeyError(
                 f'{settings.RED}Unable to find DATE_FORMAT_{self.source} in settings.{settings.RESET}'
             )
+        
+    def _get_data_type(self) -> str:
+        return 'doc' if self.source == 'I1I2_IF' else 'xls'
 
     def _get_items(self):
 
@@ -72,7 +68,7 @@ class Files:
                 stat=path.stat()
             )
             for path in self.path_directory.iterdir()
-            if 'xls' in path.suffix
+            if self.data_type in path.suffix
         ]
         items.sort(key=lambda item: item.date)
         
